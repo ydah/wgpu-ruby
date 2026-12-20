@@ -5,8 +5,7 @@ require "yard"
 YARD::Registry.clear
 YARD.parse(
   [
-    "lib/**/*.{rb,rbs}",
-    "sig/**/*.rbs",
+    "lib/**/*.rb",
     "ext/**/*.{c,cc,cxx,cpp,rb}"
   ]
 )

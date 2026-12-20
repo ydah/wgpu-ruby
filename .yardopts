@@ -3,3 +3,6 @@
 --output-dir doc
 --readme README.md
 --files docs/*.md
+
+lib/**/*.rb
+ext/**/*.{c,cc,cxx,cpp,rb}
