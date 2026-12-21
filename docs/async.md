@@ -1,6 +1,6 @@
 # Async operations and polling
 
-wgpu-native v27 returns futures for adapter/device requests, buffer mapping,
+wgpu-native v29 returns futures for adapter/device requests, buffer mapping,
 error scopes, compilation info, and queue completion. wgpu-ruby keeps callback
 objects alive until each operation finishes and selects the best available
 progress mechanism:
@@ -10,7 +10,7 @@ progress mechanism:
 3. `Device#poll`;
 4. a short Ruby sleep when native polling cannot block.
 
-wgpu-native v27 aborts when its unsupported timed-WaitAny instance feature is
+wgpu-native v29 aborts when its unsupported timed-WaitAny instance feature is
 requested, so wgpu-ruby deliberately leaves that feature disabled. The Ruby
 poll interval defaults to 1 ms and can be adjusted with
 `WGPU::AsyncWaiter.poll_interval=`.
@@ -21,7 +21,7 @@ stub. `Buffer#map_state` is maintained by wgpu-ruby as `:unmapped`,
 
 The exported `wgpuDeviceCreateComputePipelineAsync` and
 `wgpuDeviceCreateRenderPipelineAsync` functions are also panic stubs in
-wgpu-native v27. Pipeline `*_async` methods therefore retain the safe Ruby
+wgpu-native v29. Pipeline `*_async` methods therefore retain the safe Ruby
 Thread implementation until those native entry points are implemented.
 
 Synchronous adapter/device requests, `Buffer#map_sync`,

@@ -12,11 +12,6 @@ module WGPU
              :length, :size_t
     end
 
-    class ChainedStructOut < FFI::Struct
-      layout :next, :pointer,
-             :s_type, SType
-    end
-
     class Future < FFI::Struct
       layout :id, :uint64
     end
@@ -26,15 +21,11 @@ module WGPU
              :completed, :uint32
     end
 
-    class InstanceCapabilities < FFI::Struct
-      layout :next_in_chain, :pointer,
-             :timed_wait_any_enable, :uint32,
-             :timed_wait_any_max_count, :size_t
-    end
-
     class InstanceDescriptor < FFI::Struct
       layout :next_in_chain, :pointer,
-             :features, InstanceCapabilities
+             :required_feature_count, :size_t,
+             :required_features, :pointer,
+             :required_limits, :pointer
     end
 
     class RequestAdapterOptions < FFI::Struct
@@ -55,7 +46,9 @@ module WGPU
              :backend_type, BackendType,
              :adapter_type, AdapterType,
              :vendor_id, :uint32,
-             :device_id, :uint32
+             :device_id, :uint32,
+             :subgroup_min_size, :uint32,
+             :subgroup_max_size, :uint32
     end
 
     class QueueDescriptor < FFI::Struct
@@ -131,7 +124,7 @@ module WGPU
              :max_compute_workgroup_size_y, :uint32,
              :max_compute_workgroup_size_z, :uint32,
              :max_compute_workgroups_per_dimension, :uint32,
-             :max_subgroup_size, :uint32
+             :max_immediate_size, :uint32
     end
 
     class RequiredLimits < FFI::Struct
@@ -234,7 +227,8 @@ module WGPU
     end
 
     class RenderPassDepthStencilAttachment < FFI::Struct
-      layout :view, :pointer,
+      layout :next_in_chain, :pointer,
+             :view, :pointer,
              :depth_load_op, LoadOp,
              :depth_store_op, StoreOp,
              :depth_clear_value, :float,
@@ -245,8 +239,9 @@ module WGPU
              :stencil_read_only, :uint32
     end
 
-    class RenderPassTimestampWrites < FFI::Struct
-      layout :query_set, :pointer,
+    class PassTimestampWrites < FFI::Struct
+      layout :next_in_chain, :pointer,
+             :query_set, :pointer,
              :beginning_of_pass_write_index, :uint32,
              :end_of_pass_write_index, :uint32
     end
@@ -267,19 +262,13 @@ module WGPU
              :timestamp_writes, :pointer
     end
 
-    class ComputePassTimestampWrites < FFI::Struct
-      layout :query_set, :pointer,
-             :beginning_of_pass_write_index, :uint32,
-             :end_of_pass_write_index, :uint32
-    end
-
     class ConstantEntry < FFI::Struct
       layout :next_in_chain, :pointer,
              :key, StringView,
              :value, :double
     end
 
-    class ProgrammableStageDescriptor < FFI::Struct
+    class ComputeState < FFI::Struct
       layout :next_in_chain, :pointer,
              :module, :pointer,
              :entry_point, StringView,
@@ -291,7 +280,7 @@ module WGPU
       layout :next_in_chain, :pointer,
              :label, StringView,
              :layout, :pointer,
-             :compute, ProgrammableStageDescriptor
+             :compute, ComputeState
     end
 
     class BufferBindingLayout < FFI::Struct
@@ -324,6 +313,7 @@ module WGPU
       layout :next_in_chain, :pointer,
              :binding, :uint32,
              :visibility, :uint64,
+             :binding_array_size, :uint32,
              :buffer, BufferBindingLayout,
              :sampler, SamplerBindingLayout,
              :texture, TextureBindingLayout,
@@ -359,7 +349,8 @@ module WGPU
       layout :next_in_chain, :pointer,
              :label, StringView,
              :bind_group_layout_count, :size_t,
-             :bind_group_layouts, :pointer
+             :bind_group_layouts, :pointer,
+             :immediate_size, :uint32
     end
 
     class RequestAdapterCallbackInfo < FFI::Struct
@@ -459,13 +450,15 @@ module WGPU
     end
 
     class VertexAttribute < FFI::Struct
-      layout :format, VertexFormat,
+      layout :next_in_chain, :pointer,
+             :format, VertexFormat,
              :offset, :uint64,
              :shader_location, :uint32
     end
 
     class VertexBufferLayout < FFI::Struct
-      layout :step_mode, VertexStepMode,
+      layout :next_in_chain, :pointer,
+             :step_mode, VertexStepMode,
              :array_stride, :uint64,
              :attribute_count, :size_t,
              :attributes, :pointer

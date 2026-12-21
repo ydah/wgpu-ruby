@@ -27,7 +27,7 @@ module WGPU
              [PopErrorScopeStatus, ErrorType, StringView.by_value, :pointer, :pointer], :void
 
     callback :queue_work_done_callback,
-             [QueueWorkDoneStatus, :pointer, :pointer], :void
+             [QueueWorkDoneStatus, StringView.by_value, :pointer, :pointer], :void
 
     callback :log_callback,
              [LogLevel, StringView.by_value, :pointer], :void

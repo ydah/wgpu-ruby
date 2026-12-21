@@ -17,8 +17,8 @@ Use this checklist for each pinned wgpu-native update.
    ```
 
    The generated comment records the source SHA-256. For the current
-   `v27.0.4.0` release, `include/webgpu/webgpu.h` is
-   `a6fccf7f9f2fa674d1adfe4f6ea89784a876395b2307bfc2b06f2e77cf6cf356`.
+   `v29.0.1.1` release, `include/webgpu/webgpu.h` is
+   `a483031c3fed05ea5dd1c74082a71676c46c5b2b820ccca10da515c033efc997`.
    Review every enum addition, removal, and value change, then run
    `bundle exec rake wgpu:verify_abi`.
 6. Compare structs, field offsets, callback signatures, and exported functions.

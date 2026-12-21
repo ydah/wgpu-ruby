@@ -5,7 +5,7 @@ require_relative "../../../lib/wgpu/native/distribution"
 
 RSpec.describe WGPU::Native::Distribution, :no_native do
   it "encodes the pinned version as returned by wgpuGetVersion" do
-    expect(described_class::ENCODED_VERSION).to eq(0x1B000400)
+    expect(described_class::ENCODED_VERSION).to eq(0x1D000101)
     expect(described_class.version_string(described_class::ENCODED_VERSION))
       .to eq(described_class::VERSION)
   end

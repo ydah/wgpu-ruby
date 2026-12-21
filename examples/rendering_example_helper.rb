@@ -82,7 +82,7 @@ module ExampleRendering
       setup.surface.current_texture
     rescue WGPU::SurfaceAcquisitionError => e
       case e.status
-      when :timeout
+      when :timeout, :occluded
         nil
       when :outdated, :lost
         raise if recovery_attempted

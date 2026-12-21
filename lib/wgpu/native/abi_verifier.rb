@@ -7,19 +7,24 @@ module WGPU
       EXTENSION_ENTRIES = {
         "SType" => %w[invalid shadersourceglsl],
         "FeatureName" => %w[
-          pushconstants textureadapterspecificformatfeatures multidrawindirectcount
+          immediates textureadapterspecificformatfeatures multidrawindirectcount
           vertexwritablestorage texturebindingarray
-          sampledtextureandstoragebufferarraynonuniformindexing
-          pipelinestatisticsquery storageresourcebindingarray
-          partiallyboundbindingarray textureformat16bitnorm
+          sampledtextureandstoragebufferarraynonuniformindexing pipelinestatisticsquery
+          storageresourcebindingarray partiallyboundbindingarray textureformat16bitnorm
           texturecompressionastchdr mappableprimarybuffers bufferbindingarray
-          uniformbufferandstoragetexturearraynonuniformindexing polygonmodeline
-          polygonmodepoint conservativerasterization spirvshaderpassthrough
-          vertexattribute64bit textureformatnv12 rayquery shaderf64 shaderi16
-          shaderprimitiveindex shaderearlydepthtest subgroup subgroupvertex
-          subgroupbarrier timestampqueryinsideencoders timestampqueryinsidepasses
-          shaderint64
-        ]
+          storagetexturearraynonuniformindexing addressmodeclamptozero
+          addressmodeclamptoborder polygonmodeline polygonmodepoint
+          conservativerasterization cleartexture multiview vertexattribute64bit
+          textureformatnv12 rayquery shaderf64 shaderi16 shaderearlydepthtest subgroup
+          subgroupvertex subgroupbarrier timestampqueryinsideencoders
+          timestampqueryinsidepasses shaderint64 shaderfloat32atomic textureatomic
+          textureformatp010 pipelinecache shaderint64atomicminmax
+          shaderint64atomicallops textureint64atomic shaderbarycentrics
+          selectivemultiview multisamplearray cooperativematrix shaderpervertex
+          shaderdrawindex accelerationstructurebindingarray memorydecorationcoherent
+          memorydecorationvolatile
+        ],
+        "SurfaceGetCurrentTextureStatus" => %w[occluded]
       }.freeze
 
       # Creates a verifier for a header and native binding.

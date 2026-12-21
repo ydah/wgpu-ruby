@@ -5,7 +5,7 @@ require "rbconfig"
 module WGPU
   module Native
     module Distribution
-      VERSION = "v27.0.4.0"
+      VERSION = "v29.0.1.1"
       RELEASE_BASE_URL = "https://github.com/gfx-rs/wgpu-native/releases/download/#{VERSION}"
       VERSION_COMPONENTS = VERSION.delete_prefix("v").split(".").map { |part| Integer(part, 10) }.freeze
       unless VERSION_COMPONENTS.length == 4 && VERSION_COMPONENTS.all? { |part| part.between?(0, 255) }
@@ -24,31 +24,31 @@ module WGPU
           pattern: /x86_64-linux/,
           archive: "wgpu-linux-x86_64-release.zip",
           library: "libwgpu_native.so",
-          sha256: "271481ef76fbf3ea09631a6079e9493636ecf813cd9c92306c44a1a452991ba1"
+          sha256: "95a4d90c071005a98d03eab348beaa6b07e16eb00d1dcdb9f8348f75eb97ec5a"
         },
         {
           pattern: /aarch64-linux/,
           archive: "wgpu-linux-aarch64-release.zip",
           library: "libwgpu_native.so",
-          sha256: "a2f22248200997b69373273b10d50a58164f6ed840877289f3e46bff317b134e"
+          sha256: "015fcdf1dbae82e614a783cc38017e5399ae0927a889fe9b69c9b664bc61b47a"
         },
         {
           pattern: /x86_64-darwin/,
           archive: "wgpu-macos-x86_64-release.zip",
           library: "libwgpu_native.dylib",
-          sha256: "660fe9be59b555ec1d7c839e5cf8b6c71762938af61ab444a7a58dd87970dba2"
+          sha256: "8e2f7378548ddd0e2cf21e7d864dda46e953f0af724855a33778b85ead206d41"
         },
         {
           pattern: /arm64-darwin/,
           archive: "wgpu-macos-aarch64-release.zip",
           library: "libwgpu_native.dylib",
-          sha256: "15367c26fdbe6892db35007d39f3883593384e777360b70e6bd704cb5dedde53"
+          sha256: "a5797a37b1adf720bcd5dcffb291edbbd5b7b14be0a3874c28e6393a655a7a3e"
         },
         {
           pattern: /(?:x64|x86_64)-(?:mingw|mswin)/,
           archive: "wgpu-windows-x86_64-msvc-release.zip",
           library: "wgpu_native.dll",
-          sha256: "f14ca334b4d253881bde2605bd147f332178d705f56fbd74f81458797c77fce1"
+          sha256: "7e67d7445c42aeb85e30f88930fd8d7d83ee769e3390aeb1ada75ebf3cf78132"
         }
       ].map(&:freeze).freeze
 

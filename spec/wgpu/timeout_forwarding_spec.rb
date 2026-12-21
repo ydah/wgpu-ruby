@@ -188,6 +188,7 @@ RSpec.describe "synchronous timeout forwarding", :skip_gpu_check do
 
     @retained_callbacks.last.call(
       WGPU::Native::QueueWorkDoneStatus[:success],
+      WGPU::Native::StringView.new,
       nil,
       nil
     )

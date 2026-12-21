@@ -81,13 +81,13 @@ RSpec.describe WGPU::GPUError, :skip_gpu_check do
 
     callback.call(
       nil,
-      WGPU::Native::DeviceLostReason[:instance_dropped],
+      WGPU::Native::DeviceLostReason[:callback_cancelled],
       message,
       nil,
       nil
     )
 
-    expect(received).to eq([[:instance_dropped, "adapter removed"]])
+    expect(received).to eq([[:callback_cancelled, "adapter removed"]])
   end
 
   it "keeps native device callbacks alive through child and callback completion" do

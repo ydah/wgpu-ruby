@@ -47,7 +47,7 @@ the `sdl3` Ruby gem, install the SDL3 system library, and then require
 ## Diagnosing validation and shader errors
 
 Use `device.on_uncaptured_error`, scoped errors, and labels. Compilation-info
-validation is guarded on pinned wgpu-native v27 because its exported function
+validation is guarded on pinned wgpu-native v29 because its exported function
 is a panic stub; see [Shaders and diagnostics](shaders.md). Set
 `WGPU_DEBUG_LEAKS=1` in development to warn about wrappers that reach GC or
 process exit without `release`.

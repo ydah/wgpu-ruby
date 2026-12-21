@@ -206,8 +206,8 @@ module WGPU
       callback_lifetime_release = device_callback_lifetime_lease
       callback_token = nil
       callback = FFI::Function.new(
-        :void, [:uint32, :pointer, :pointer]
-      ) do |status, _userdata1, _userdata2|
+        :void, [:uint32, Native::StringView.by_value, :pointer, :pointer]
+      ) do |status, _message, _userdata1, _userdata2|
         begin
           status_holder[:status] = Native::QueueWorkDoneStatus[status]
           status_holder[:done] = true

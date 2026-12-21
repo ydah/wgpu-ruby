@@ -13,7 +13,14 @@ module WGPU
       :surface_source_wayland_surface, 0x00000007,
       :surface_source_android_native_window, 0x00000008,
       :surface_source_xcb_window, 0x00000009,
-      :shader_source_glsl, 0x00030004
+      :surface_color_management, 0x0000000A,
+      :request_adapter_webxr_options, 0x0000000B,
+      :texture_component_swizzle_descriptor, 0x0000000C,
+      :external_texture_binding_layout, 0x0000000D,
+      :external_texture_binding_entry, 0x0000000E,
+      :compatibility_mode_limits, 0x0000000F,
+      :texture_binding_view_dimension, 0x00000010,
+      :shader_source_glsl, 0x00030003
     )
 
     BackendType = enum(
@@ -42,37 +49,35 @@ module WGPU
     )
 
     FeatureLevel = enum(
+      :undefined, 0x00000000,
       :compatibility, 0x00000001,
       :core, 0x00000002
     )
 
     RequestAdapterStatus = enum(
       :success, 0x00000001,
-      :instance_dropped, 0x00000002,
+      :callback_cancelled, 0x00000002,
       :unavailable, 0x00000003,
-      :error, 0x00000004,
-      :unknown, 0x00000005
+      :error, 0x00000004
     )
 
     RequestDeviceStatus = enum(
       :success, 0x00000001,
-      :instance_dropped, 0x00000002,
-      :error, 0x00000003,
-      :unknown, 0x00000004
+      :callback_cancelled, 0x00000002,
+      :error, 0x00000003
     )
 
     CreatePipelineAsyncStatus = enum(
       :success, 0x00000001,
-      :instance_dropped, 0x00000002,
+      :callback_cancelled, 0x00000002,
       :validation_error, 0x00000003,
-      :internal_error, 0x00000004,
-      :unknown, 0x00000005
+      :internal_error, 0x00000004
     )
 
     DeviceLostReason = enum(
       :unknown, 0x00000001,
       :destroyed, 0x00000002,
-      :instance_dropped, 0x00000003,
+      :callback_cancelled, 0x00000003,
       :failed_creation, 0x00000004
     )
 
@@ -90,10 +95,9 @@ module WGPU
 
     MapAsyncStatus = enum(
       :success, 0x00000001,
-      :instance_dropped, 0x00000002,
+      :callback_cancelled, 0x00000002,
       :error, 0x00000003,
-      :aborted, 0x00000004,
-      :unknown, 0x00000005
+      :aborted, 0x00000004
     )
 
     BufferUsage = {
@@ -129,97 +133,103 @@ module WGPU
       :r8_snorm, 0x00000002,
       :r8_uint, 0x00000003,
       :r8_sint, 0x00000004,
-      :r16_uint, 0x00000005,
-      :r16_sint, 0x00000006,
-      :r16_float, 0x00000007,
-      :rg8_unorm, 0x00000008,
-      :rg8_snorm, 0x00000009,
-      :rg8_uint, 0x0000000A,
-      :rg8_sint, 0x0000000B,
-      :r32_float, 0x0000000C,
-      :r32_uint, 0x0000000D,
-      :r32_sint, 0x0000000E,
-      :rg16_uint, 0x0000000F,
-      :rg16_sint, 0x00000010,
-      :rg16_float, 0x00000011,
-      :rgba8_unorm, 0x00000012,
-      :rgba8_unorm_srgb, 0x00000013,
-      :rgba8_snorm, 0x00000014,
-      :rgba8_uint, 0x00000015,
-      :rgba8_sint, 0x00000016,
-      :bgra8_unorm, 0x00000017,
-      :bgra8_unorm_srgb, 0x00000018,
-      :rgb10a2_uint, 0x00000019,
-      :rgb10a2_unorm, 0x0000001A,
-      :rg11b10_ufloat, 0x0000001B,
-      :rgb9e5_ufloat, 0x0000001C,
-      :rg32_float, 0x0000001D,
-      :rg32_uint, 0x0000001E,
-      :rg32_sint, 0x0000001F,
-      :rgba16_uint, 0x00000020,
-      :rgba16_sint, 0x00000021,
-      :rgba16_float, 0x00000022,
-      :rgba32_float, 0x00000023,
-      :rgba32_uint, 0x00000024,
-      :rgba32_sint, 0x00000025,
-      :stencil8, 0x00000026,
-      :depth16_unorm, 0x00000027,
-      :depth24_plus, 0x00000028,
-      :depth24_plus_stencil8, 0x00000029,
-      :depth32_float, 0x0000002A,
-      :depth32_float_stencil8, 0x0000002B,
-      :bc1_rgba_unorm, 0x0000002C,
-      :bc1_rgba_unorm_srgb, 0x0000002D,
-      :bc2_rgba_unorm, 0x0000002E,
-      :bc2_rgba_unorm_srgb, 0x0000002F,
-      :bc3_rgba_unorm, 0x00000030,
-      :bc3_rgba_unorm_srgb, 0x00000031,
-      :bc4_r_unorm, 0x00000032,
-      :bc4_r_snorm, 0x00000033,
-      :bc5_rg_unorm, 0x00000034,
-      :bc5_rg_snorm, 0x00000035,
-      :bc6h_rgb_ufloat, 0x00000036,
-      :bc6h_rgb_float, 0x00000037,
-      :bc7_rgba_unorm, 0x00000038,
-      :bc7_rgba_unorm_srgb, 0x00000039,
-      :etc2_rgb8_unorm, 0x0000003A,
-      :etc2_rgb8_unorm_srgb, 0x0000003B,
-      :etc2_rgb8a1_unorm, 0x0000003C,
-      :etc2_rgb8a1_unorm_srgb, 0x0000003D,
-      :etc2_rgba8_unorm, 0x0000003E,
-      :etc2_rgba8_unorm_srgb, 0x0000003F,
-      :eac_r11_unorm, 0x00000040,
-      :eac_r11_snorm, 0x00000041,
-      :eac_rg11_unorm, 0x00000042,
-      :eac_rg11_snorm, 0x00000043,
-      :astc_4x4_unorm, 0x00000044,
-      :astc_4x4_unorm_srgb, 0x00000045,
-      :astc_5x4_unorm, 0x00000046,
-      :astc_5x4_unorm_srgb, 0x00000047,
-      :astc_5x5_unorm, 0x00000048,
-      :astc_5x5_unorm_srgb, 0x00000049,
-      :astc_6x5_unorm, 0x0000004A,
-      :astc_6x5_unorm_srgb, 0x0000004B,
-      :astc_6x6_unorm, 0x0000004C,
-      :astc_6x6_unorm_srgb, 0x0000004D,
-      :astc_8x5_unorm, 0x0000004E,
-      :astc_8x5_unorm_srgb, 0x0000004F,
-      :astc_8x6_unorm, 0x00000050,
-      :astc_8x6_unorm_srgb, 0x00000051,
-      :astc_8x8_unorm, 0x00000052,
-      :astc_8x8_unorm_srgb, 0x00000053,
-      :astc_10x5_unorm, 0x00000054,
-      :astc_10x5_unorm_srgb, 0x00000055,
-      :astc_10x6_unorm, 0x00000056,
-      :astc_10x6_unorm_srgb, 0x00000057,
-      :astc_10x8_unorm, 0x00000058,
-      :astc_10x8_unorm_srgb, 0x00000059,
-      :astc_10x10_unorm, 0x0000005A,
-      :astc_10x10_unorm_srgb, 0x0000005B,
-      :astc_12x10_unorm, 0x0000005C,
-      :astc_12x10_unorm_srgb, 0x0000005D,
-      :astc_12x12_unorm, 0x0000005E,
-      :astc_12x12_unorm_srgb, 0x0000005F
+      :r16_unorm, 0x00000005,
+      :r16_snorm, 0x00000006,
+      :r16_uint, 0x00000007,
+      :r16_sint, 0x00000008,
+      :r16_float, 0x00000009,
+      :rg8_unorm, 0x0000000A,
+      :rg8_snorm, 0x0000000B,
+      :rg8_uint, 0x0000000C,
+      :rg8_sint, 0x0000000D,
+      :r32_float, 0x0000000E,
+      :r32_uint, 0x0000000F,
+      :r32_sint, 0x00000010,
+      :rg16_unorm, 0x00000011,
+      :rg16_snorm, 0x00000012,
+      :rg16_uint, 0x00000013,
+      :rg16_sint, 0x00000014,
+      :rg16_float, 0x00000015,
+      :rgba8_unorm, 0x00000016,
+      :rgba8_unorm_srgb, 0x00000017,
+      :rgba8_snorm, 0x00000018,
+      :rgba8_uint, 0x00000019,
+      :rgba8_sint, 0x0000001A,
+      :bgra8_unorm, 0x0000001B,
+      :bgra8_unorm_srgb, 0x0000001C,
+      :rgb10a2_uint, 0x0000001D,
+      :rgb10a2_unorm, 0x0000001E,
+      :rg11b10_ufloat, 0x0000001F,
+      :rgb9e5_ufloat, 0x00000020,
+      :rg32_float, 0x00000021,
+      :rg32_uint, 0x00000022,
+      :rg32_sint, 0x00000023,
+      :rgba16_unorm, 0x00000024,
+      :rgba16_snorm, 0x00000025,
+      :rgba16_uint, 0x00000026,
+      :rgba16_sint, 0x00000027,
+      :rgba16_float, 0x00000028,
+      :rgba32_float, 0x00000029,
+      :rgba32_uint, 0x0000002A,
+      :rgba32_sint, 0x0000002B,
+      :stencil8, 0x0000002C,
+      :depth16_unorm, 0x0000002D,
+      :depth24_plus, 0x0000002E,
+      :depth24_plus_stencil8, 0x0000002F,
+      :depth32_float, 0x00000030,
+      :depth32_float_stencil8, 0x00000031,
+      :bc1_rgba_unorm, 0x00000032,
+      :bc1_rgba_unorm_srgb, 0x00000033,
+      :bc2_rgba_unorm, 0x00000034,
+      :bc2_rgba_unorm_srgb, 0x00000035,
+      :bc3_rgba_unorm, 0x00000036,
+      :bc3_rgba_unorm_srgb, 0x00000037,
+      :bc4_r_unorm, 0x00000038,
+      :bc4_r_snorm, 0x00000039,
+      :bc5_rg_unorm, 0x0000003A,
+      :bc5_rg_snorm, 0x0000003B,
+      :bc6h_rgb_ufloat, 0x0000003C,
+      :bc6h_rgb_float, 0x0000003D,
+      :bc7_rgba_unorm, 0x0000003E,
+      :bc7_rgba_unorm_srgb, 0x0000003F,
+      :etc2_rgb8_unorm, 0x00000040,
+      :etc2_rgb8_unorm_srgb, 0x00000041,
+      :etc2_rgb8a1_unorm, 0x00000042,
+      :etc2_rgb8a1_unorm_srgb, 0x00000043,
+      :etc2_rgba8_unorm, 0x00000044,
+      :etc2_rgba8_unorm_srgb, 0x00000045,
+      :eac_r11_unorm, 0x00000046,
+      :eac_r11_snorm, 0x00000047,
+      :eac_rg11_unorm, 0x00000048,
+      :eac_rg11_snorm, 0x00000049,
+      :astc_4x4_unorm, 0x0000004A,
+      :astc_4x4_unorm_srgb, 0x0000004B,
+      :astc_5x4_unorm, 0x0000004C,
+      :astc_5x4_unorm_srgb, 0x0000004D,
+      :astc_5x5_unorm, 0x0000004E,
+      :astc_5x5_unorm_srgb, 0x0000004F,
+      :astc_6x5_unorm, 0x00000050,
+      :astc_6x5_unorm_srgb, 0x00000051,
+      :astc_6x6_unorm, 0x00000052,
+      :astc_6x6_unorm_srgb, 0x00000053,
+      :astc_8x5_unorm, 0x00000054,
+      :astc_8x5_unorm_srgb, 0x00000055,
+      :astc_8x6_unorm, 0x00000056,
+      :astc_8x6_unorm_srgb, 0x00000057,
+      :astc_8x8_unorm, 0x00000058,
+      :astc_8x8_unorm_srgb, 0x00000059,
+      :astc_10x5_unorm, 0x0000005A,
+      :astc_10x5_unorm_srgb, 0x0000005B,
+      :astc_10x6_unorm, 0x0000005C,
+      :astc_10x6_unorm_srgb, 0x0000005D,
+      :astc_10x8_unorm, 0x0000005E,
+      :astc_10x8_unorm_srgb, 0x0000005F,
+      :astc_10x10_unorm, 0x00000060,
+      :astc_10x10_unorm_srgb, 0x00000061,
+      :astc_12x10_unorm, 0x00000062,
+      :astc_12x10_unorm_srgb, 0x00000063,
+      :astc_12x12_unorm, 0x00000064,
+      :astc_12x12_unorm_srgb, 0x00000065
     )
 
     PrimitiveTopology = enum(
@@ -256,7 +266,8 @@ module WGPU
       copy_dst: 0x0000000000000002,
       texture_binding: 0x0000000000000004,
       storage_binding: 0x0000000000000008,
-      render_attachment: 0x0000000000000010
+      render_attachment: 0x0000000000000010,
+      transient_attachment: 0x0000000000000020
     }.freeze
 
     VertexFormat = enum(
@@ -444,10 +455,9 @@ module WGPU
     }.freeze
 
     VertexStepMode = enum(
-      :vertex_buffer_not_used, 0x00000000,
-      :undefined, 0x00000001,
-      :vertex, 0x00000002,
-      :instance, 0x00000003
+      :undefined, 0x00000000,
+      :vertex, 0x00000001,
+      :instance, 0x00000002
     )
 
     StencilOperation = enum(
@@ -484,9 +494,9 @@ module WGPU
       :timeout, 0x00000003,
       :outdated, 0x00000004,
       :lost, 0x00000005,
-      :out_of_memory, 0x00000006,
-      :device_lost, 0x00000007,
-      :error, 0x00000008
+      :error, 0x00000006,
+      # wgpu-native extension from wgpu.h.
+      :occluded, 0x00030001
     )
 
     QueryType = enum(
@@ -510,30 +520,25 @@ module WGPU
 
     PopErrorScopeStatus = enum(
       :success, 0x00000001,
-      :instance_dropped, 0x00000002,
-      :empty_stack, 0x00000003
+      :callback_cancelled, 0x00000002,
+      :error, 0x00000003
     )
 
     WaitStatus = enum(
       :success, 0x00000001,
       :timed_out, 0x00000002,
-      :unsupported_timeout, 0x00000003,
-      :unsupported_count, 0x00000004,
-      :unsupported_mixed_sources, 0x00000005
+      :error, 0x00000003
     )
 
     QueueWorkDoneStatus = enum(
       :success, 0x00000001,
-      :instance_dropped, 0x00000002,
-      :error, 0x00000003,
-      :unknown, 0x00000004
+      :callback_cancelled, 0x00000002,
+      :error, 0x00000003
     )
 
     CompilationInfoRequestStatus = enum(
       :success, 0x00000001,
-      :instance_dropped, 0x00000002,
-      :error, 0x00000003,
-      :unknown, 0x00000004
+      :callback_cancelled, 0x00000002
     )
 
     CompilationMessageType = enum(
@@ -552,25 +557,30 @@ module WGPU
     )
 
     FeatureName = enum(
-      :undefined, 0x00000000,
-      :depth_clip_control, 0x00000001,
-      :depth32_float_stencil8, 0x00000002,
-      :timestamp_query, 0x00000003,
+      :core_features_and_limits, 0x00000001,
+      :depth_clip_control, 0x00000002,
+      :depth32_float_stencil8, 0x00000003,
       :texture_compression_bc, 0x00000004,
       :texture_compression_bc_sliced_3d, 0x00000005,
       :texture_compression_etc2, 0x00000006,
       :texture_compression_astc, 0x00000007,
       :texture_compression_astc_sliced_3d, 0x00000008,
-      :indirect_first_instance, 0x00000009,
-      :shader_f16, 0x0000000A,
-      :rg11b10_ufloat_renderable, 0x0000000B,
-      :bgra8_unorm_storage, 0x0000000C,
-      :float32_filterable, 0x0000000D,
-      :float32_blendable, 0x0000000E,
-      :clip_distances, 0x0000000F,
-      :dual_source_blending, 0x00000010,
+      :timestamp_query, 0x00000009,
+      :indirect_first_instance, 0x0000000A,
+      :shader_f16, 0x0000000B,
+      :rg11b10_ufloat_renderable, 0x0000000C,
+      :bgra8_unorm_storage, 0x0000000D,
+      :float32_filterable, 0x0000000E,
+      :float32_blendable, 0x0000000F,
+      :clip_distances, 0x00000010,
+      :dual_source_blending, 0x00000011,
+      :subgroups, 0x00000012,
+      :texture_formats_tier1, 0x00000013,
+      :texture_formats_tier2, 0x00000014,
+      :primitive_index, 0x00000015,
+      :texture_component_swizzle, 0x00000016,
       # wgpu-native extensions from wgpu.h.
-      :push_constants, 0x00030001,
+      :immediates, 0x00030001,
       :texture_adapter_specific_format_features, 0x00030002,
       :multi_draw_indirect_count, 0x00030004,
       :vertex_writable_storage, 0x00030005,
@@ -583,24 +593,42 @@ module WGPU
       :texture_compression_astc_hdr, 0x0003000C,
       :mappable_primary_buffers, 0x0003000E,
       :buffer_binding_array, 0x0003000F,
-      :uniform_buffer_and_storage_texture_array_non_uniform_indexing, 0x00030010,
+      :storage_texture_array_non_uniform_indexing, 0x00030010,
+      :address_mode_clamp_to_zero, 0x00030011,
+      :address_mode_clamp_to_border, 0x00030012,
       :polygon_mode_line, 0x00030013,
       :polygon_mode_point, 0x00030014,
       :conservative_rasterization, 0x00030015,
-      :spirv_shader_passthrough, 0x00030017,
+      :clear_texture, 0x00030016,
+      :multiview, 0x00030018,
       :vertex_attribute_64bit, 0x00030019,
       :texture_format_nv12, 0x0003001A,
       :ray_query, 0x0003001C,
       :shader_f64, 0x0003001D,
       :shader_i16, 0x0003001E,
-      :shader_primitive_index, 0x0003001F,
       :shader_early_depth_test, 0x00030020,
       :subgroup, 0x00030021,
       :subgroup_vertex, 0x00030022,
       :subgroup_barrier, 0x00030023,
       :timestamp_query_inside_encoders, 0x00030024,
       :timestamp_query_inside_passes, 0x00030025,
-      :shader_int64, 0x00030026
+      :shader_int64, 0x00030026,
+      :shader_float32_atomic, 0x00030027,
+      :texture_atomic, 0x00030028,
+      :texture_format_p010, 0x00030029,
+      :pipeline_cache, 0x0003002B,
+      :shader_int64_atomic_min_max, 0x0003002C,
+      :shader_int64_atomic_all_ops, 0x0003002D,
+      :texture_int64_atomic, 0x00030030,
+      :shader_barycentrics, 0x00030037,
+      :selective_multiview, 0x00030038,
+      :multisample_array, 0x0003003A,
+      :cooperative_matrix, 0x0003003B,
+      :shader_per_vertex, 0x0003003C,
+      :shader_draw_index, 0x0003003D,
+      :acceleration_structure_binding_array, 0x0003003E,
+      :memory_decoration_coherent, 0x0003003F,
+      :memory_decoration_volatile, 0x00030040
     )
   end
 end

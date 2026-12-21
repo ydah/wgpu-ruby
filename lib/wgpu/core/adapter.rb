@@ -290,7 +290,7 @@ module WGPU
         max_compute_workgroup_size_y: limits[:max_compute_workgroup_size_y],
         max_compute_workgroup_size_z: limits[:max_compute_workgroup_size_z],
         max_compute_workgroups_per_dimension: limits[:max_compute_workgroups_per_dimension],
-        max_subgroup_size: limits[:max_subgroup_size]
+        max_immediate_size: limits[:max_immediate_size]
       }
     end
   end

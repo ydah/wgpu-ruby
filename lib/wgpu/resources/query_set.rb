@@ -50,7 +50,7 @@ module WGPU
     def release
       return if @handle.null?
 
-      # Pinned wgpu-native v27 removes a destroyed query set from its storage;
+      # Pinned wgpu-native v29 removes a destroyed query set from its storage;
       # calling Release afterward aborts inside Rust instead of being harmless.
       Native.wgpuQuerySetRelease(@handle) unless @destroyed
       @handle = FFI::Pointer::NULL

@@ -15,9 +15,9 @@ still work with a compatible custom library supplied through `WGPU_LIB_PATH`.
 
 ## Pinned release and artifacts
 
-The binding targets wgpu-native `v27.0.4.0` from:
+The binding targets wgpu-native `v29.0.1.1` from:
 
-`https://github.com/gfx-rs/wgpu-native/releases/download/v27.0.4.0/`
+`https://github.com/gfx-rs/wgpu-native/releases/download/v29.0.1.1/`
 
 | Ruby platform | Archive | Library |
 |---|---|---|
@@ -33,7 +33,7 @@ The binding targets wgpu-native `v27.0.4.0` from:
    loading uses that exact file.
 2. Otherwise the runtime uses the first configured cache location:
    `WGPU_CACHE_DIR`, `XDG_CACHE_HOME`, then the operating-system default.
-3. The legacy `~/.cache/wgpu-ruby/v27.0.4.0/lib/` location is also searched so
+3. The legacy `~/.cache/wgpu-ruby/v29.0.1.1/lib/` location is also searched so
    an existing installation does not require another download.
 4. If the cached library is absent, reinstall the gem or run
    `bundle exec ruby ext/wgpu/extconf.rb` from a source checkout.
@@ -59,7 +59,7 @@ $env:WGPU_LIB_PATH = "C:\wgpu-native\lib\wgpu_native.dll"
 bundle exec ruby -Ilib -e 'require "wgpu"; puts WGPU::Native.library_path'
 ```
 
-The library must match the process architecture and the v27 ABI expected by
+The library must match the process architecture and the v29 ABI expected by
 this gem.
 
 ## Environment variables
@@ -75,9 +75,9 @@ Default cache paths are:
 
 | Platform | Versioned cache directory |
 |---|---|
-| macOS | `~/Library/Caches/wgpu-ruby/v27.0.4.0/` |
-| Linux/other Unix | `~/.cache/wgpu-ruby/v27.0.4.0/` |
-| Windows | `%LOCALAPPDATA%\wgpu-ruby\v27.0.4.0\` |
+| macOS | `~/Library/Caches/wgpu-ruby/v29.0.1.1/` |
+| Linux/other Unix | `~/.cache/wgpu-ruby/v29.0.1.1/` |
+| Windows | `%LOCALAPPDATA%\wgpu-ruby\v29.0.1.1\` |
 
 Every downloaded archive is checked against the SHA-256 digest recorded in
 `lib/wgpu/native/distribution.rb` before extraction. A mismatch deletes the

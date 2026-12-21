@@ -15,7 +15,7 @@ this option, creation follows the original lazy validation behavior.
 `messages:`. Each message is a `WGPU::CompilationMessage` with `type`,
 `message`, `line_num`/`line`, `line_pos`/`column`, `offset`, and `length`.
 
-wgpu-native v27.0.4.0 exports the compilation-info function as an
+wgpu-native v29.0.1.1 exports the compilation-info function as an
 unimplemented panic stub. wgpu-ruby detects that version and raises
 `WGPU::ShaderError` before crossing the native boundary. This guard avoids a
 process abort; diagnostics can be enabled when a future pinned wgpu-native

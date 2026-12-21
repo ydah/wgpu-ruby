@@ -7,6 +7,34 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
+### Changed
+
+- **Breaking:** Target wgpu-native v29.0.1.1 instead of v27.0.4.0. The gem
+  downloads the v29 artifacts, and the enum fixture, enum values, struct
+  layouts, and callback signatures now match the v29 `webgpu.h` and `wgpu.h`.
+- **Breaking:** Async status enums report `:callback_cancelled` instead of
+  `:instance_dropped`, and the `:unknown` members are gone.
+  `PopErrorScopeStatus` reports `:error` instead of `:empty_stack`.
+  `WaitStatus` has `:error` in place of the three `:unsupported_*` members.
+- **Breaking:** Feature names follow v29. `:push_constants` is now
+  `:immediates`. `:shader_primitive_index` is now the core `:primitive_index`.
+  `:uniform_buffer_and_storage_texture_array_non_uniform_indexing` is now
+  `:storage_texture_array_non_uniform_indexing`. `:spirv_shader_passthrough`
+  and `:undefined` are removed. New core and native features are available.
+- **Breaking:** `VertexStepMode` no longer has `:vertex_buffer_not_used`.
+  `SurfaceGetCurrentTextureStatus` no longer has `:out_of_memory` or
+  `:device_lost`; it adds the native `:occluded` status. The rendering example
+  helper skips occluded frames.
+- **Breaking:** Adapter and device limits report `:max_immediate_size` in place
+  of `:max_subgroup_size`. The old key was never filled in by wgpu-native.
+- **Breaking:** The native `ComputePassTimestampWrites` and
+  `RenderPassTimestampWrites` structs are now `PassTimestampWrites`.
+  `ProgrammableStageDescriptor` is now `ComputeState`. `ChainedStructOut` and
+  `InstanceCapabilities` are removed.
+- Add the `:r16_unorm`, `:r16_snorm`, `:rg16_unorm`, `:rg16_snorm`,
+  `:rgba16_unorm`, and `:rgba16_snorm` texture formats and the
+  `:transient_attachment` texture usage.
+
 ## 1.2.2 - 2026-09-09
 
 ### Fixed

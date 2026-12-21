@@ -24,7 +24,7 @@ module WGPU
       end
       @timestamp_writes = nil
       if timestamp_writes
-        @timestamp_writes = Native::ComputePassTimestampWrites.new
+        @timestamp_writes = Native::PassTimestampWrites.new
         @timestamp_writes[:query_set] = NativeResource.checked_handle(timestamp_writes.fetch(:query_set), expected_class: QuerySet)
         @timestamp_writes[:beginning_of_pass_write_index] = timestamp_writes[:beginning_of_pass_write_index] || 0xFFFFFFFF
         @timestamp_writes[:end_of_pass_write_index] = timestamp_writes[:end_of_pass_write_index] || 0xFFFFFFFF

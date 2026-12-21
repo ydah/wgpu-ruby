@@ -4,14 +4,14 @@ require "tempfile"
 
 RSpec.describe WGPU::Native, :skip_gpu_check do
   describe "enum mappings" do
-    it "matches v27 async status enums" do
-      expect(WGPU::Native::RequestAdapterStatus[5]).to eq(:unknown)
-      expect(WGPU::Native::RequestDeviceStatus[4]).to eq(:unknown)
+    it "matches v29 async status enums" do
+      expect(WGPU::Native::RequestAdapterStatus[2]).to eq(:callback_cancelled)
+      expect(WGPU::Native::RequestDeviceStatus[3]).to eq(:error)
       expect(WGPU::Native::CreatePipelineAsyncStatus[3]).to eq(:validation_error)
-      expect(WGPU::Native::CreatePipelineAsyncStatus[5]).to eq(:unknown)
-      expect(WGPU::Native::MapAsyncStatus[5]).to eq(:unknown)
-      expect(WGPU::Native::PopErrorScopeStatus[2]).to eq(:instance_dropped)
-      expect(WGPU::Native::PopErrorScopeStatus[3]).to eq(:empty_stack)
+      expect(WGPU::Native::MapAsyncStatus[4]).to eq(:aborted)
+      expect(WGPU::Native::QueueWorkDoneStatus[2]).to eq(:callback_cancelled)
+      expect(WGPU::Native::PopErrorScopeStatus[2]).to eq(:callback_cancelled)
+      expect(WGPU::Native::PopErrorScopeStatus[3]).to eq(:error)
     end
 
     it "defines callback and wait enums" do
@@ -21,9 +21,7 @@ RSpec.describe WGPU::Native, :skip_gpu_check do
 
       expect(WGPU::Native::WaitStatus[:success]).to eq(1)
       expect(WGPU::Native::WaitStatus[:timed_out]).to eq(2)
-      expect(WGPU::Native::WaitStatus[:unsupported_timeout]).to eq(3)
-      expect(WGPU::Native::WaitStatus[:unsupported_count]).to eq(4)
-      expect(WGPU::Native::WaitStatus[:unsupported_mixed_sources]).to eq(5)
+      expect(WGPU::Native::WaitStatus[:error]).to eq(3)
     end
   end
 
@@ -85,6 +83,27 @@ RSpec.describe WGPU::Native, :skip_gpu_check do
       expect(descriptor.members.last).to eq(:usage)
       expect(descriptor.offset_of(:usage)).to eq(56)
       expect(descriptor.size).to eq(64)
+    end
+  end
+
+  describe "v29 struct layouts" do
+    it "matches structs whose layout changed from v27" do
+      {
+        WGPU::Native::InstanceDescriptor => [32, { required_limits: 24 }],
+        WGPU::Native::AdapterInfo => [96, { subgroup_max_size: 92 }],
+        WGPU::Native::BindGroupLayoutEntry => [120, { binding_array_size: 24, buffer: 32 }],
+        WGPU::Native::PipelineLayoutDescriptor => [48, { immediate_size: 40 }],
+        WGPU::Native::PassTimestampWrites => [24, { query_set: 8 }],
+        WGPU::Native::ComputeState => [48, { constants: 40 }],
+        WGPU::Native::RenderPassDepthStencilAttachment => [48, { view: 8 }],
+        WGPU::Native::VertexBufferLayout => [40, { step_mode: 8 }],
+        WGPU::Native::VertexAttribute => [32, { format: 8 }],
+        WGPU::Native::SupportedLimits => [152, { limits: 8 }]
+      }.each do |struct, (size, offsets)|
+        expect(struct.size).to eq(size), struct.name
+        offsets.each { |field, offset| expect(struct.offset_of(field)).to eq(offset), "#{struct.name}##{field}" }
+      end
+      expect(WGPU::Native::Limits.offset_of(:max_immediate_size)).to eq(140)
     end
   end
 
@@ -152,7 +171,7 @@ RSpec.describe WGPU::Native, :skip_gpu_check do
       expect { described_class.new(native:).verify! }
         .to raise_error(
           WGPU::Error,
-          /runtime v26\.0\.4\.0 \(0x1a000400\).*pinned v27\.0\.4\.0 \(0x1b000400\)/
+          /runtime v26\.0\.4\.0 \(0x1a000400\).*pinned v29\.0\.1\.1 \(0x1d000101\)/
         )
     end
   end

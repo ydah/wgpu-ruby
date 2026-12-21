@@ -15,7 +15,7 @@ module WGPU
         optional_function_available?(:wgpuDevicePoll)
       end
 
-      # wgpu-native v27 exports wgpuShaderModuleGetCompilationInfo, but the
+      # wgpu-native v29 exports wgpuShaderModuleGetCompilationInfo, but the
       # implementation is a Rust panic stub. Calling it aborts the process, so
       # symbol presence alone cannot be used as a capability check.
       def compilation_info_available?

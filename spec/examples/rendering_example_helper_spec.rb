@@ -119,15 +119,17 @@ RSpec.describe ExampleRendering do
       expect(surface.current_texture_calls).to eq(1)
     end
 
-    it "returns nil when acquisition times out" do
-      timeout = WGPU::SurfaceAcquisitionError.new(:timeout)
-      window = RenderingExampleFakeWindow.new([800, 600])
-      surface = RenderingExampleFakeSurface.new(timeout)
-      setup = build_setup(window: window, surface: surface)
+    [:timeout, :occluded].each do |status|
+      it "returns nil when acquisition reports #{status}" do
+        skipped = WGPU::SurfaceAcquisitionError.new(status)
+        window = RenderingExampleFakeWindow.new([800, 600])
+        surface = RenderingExampleFakeSurface.new(skipped)
+        setup = build_setup(window: window, surface: surface)
 
-      expect(described_class.acquire_surface_texture(setup)).to be_nil
-      expect(surface.current_texture_calls).to eq(1)
-      expect(surface.configurations).to be_empty
+        expect(described_class.acquire_surface_texture(setup)).to be_nil
+        expect(surface.current_texture_calls).to eq(1)
+        expect(surface.configurations).to be_empty
+      end
     end
 
     it "returns nil without acquiring when the drawable is minimized" do
@@ -197,7 +199,7 @@ RSpec.describe ExampleRendering do
       expect(surface.configurations).to be_empty
     end
 
-    [:out_of_memory, :device_lost, :error, :unknown].each do |status|
+    [:error, :unknown].each do |status|
       it "propagates the fatal #{status} status" do
         fatal_error = WGPU::SurfaceAcquisitionError.new(status)
         window = RenderingExampleFakeWindow.new([800, 600])
