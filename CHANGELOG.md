@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
+## 2.0.0 - 2026-12-22
+
 ### Changed
 
 - **Breaking:** Target wgpu-native v29.0.1.1 instead of v27.0.4.0. The gem
